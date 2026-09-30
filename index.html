@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unlisted: get your address off people-search sites, free</title>
+  <meta name="description" content="People-search sites post your home address, phone number and relatives for anyone to see. Here's how to get off them yourself, for free, biggest sites first, with a tracker that reminds you to re-check.">
+  <link rel="canonical" href="https://prathammukewar.github.io/unlisted/">
+  <meta name="theme-color" content="#f1ede2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unlisted">
+  <meta property="og:title" content="Your home address is one search away">
+  <meta property="og:description" content="People-search sites post your address, phone number and relatives for anyone to see. Get off them for free, biggest sites first.">
+  <meta property="og:url" content="https://prathammukewar.github.io/unlisted/">
+  <meta property="og:image" content="https://prathammukewar.github.io/unlisted/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A people-search listing with the address, phone number and relatives blacked out, and the word Unlisted.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your home address is one search away">
+  <meta name="twitter:description" content="People-search sites post your address, phone number and relatives for anyone to see. Get off them for free, biggest sites first.">
+  <meta name="twitter:image" content="https://prathammukewar.github.io/unlisted/og-image.png">
+  <meta name="twitter:image:alt" content="A people-search listing with the address, phone number and relatives blacked out, and the word Unlisted.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      var t = localStorage.getItem('unlisted:theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="Unlisted, home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="6" y="8" width="20" height="3" fill="currentColor"/>
+          <rect x="6" y="14.5" width="20" height="6" fill="currentColor"/>
+          <rect x="6" y="24" width="12" height="3" fill="currentColor"/>
+        </svg>
+        <span>Unlisted</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#levers">Big levers</a>
+        <a href="#list">The list</a>
+        <a href="#request">Email requests</a>
+        <a href="#tips">Tips</a>
+        <a href="#share">Share</a>
+      </nav>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="topbar-progress" aria-hidden="true"><span id="topbar-fill"></span></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot">Free guide</span><span>Opt-out steps last checked September 2026</span></p>
+          <h1 id="hero-title">Your home address is <span class="hl">one search away.</span></h1>
+          <p class="lede" id="hero-lede">Type your name into a people-search site and you'll probably find your address, your phone number, your age and your family's names, free for anyone who asks. You can get most of it taken down yourself without paying anyone. This page gives you the order to do it in and keeps track of where you are.</p>
+          <div class="cta">
+            <a class="btn btn-solid" href="#levers">Start with the big levers</a>
+            <a class="btn" href="#list">Go to the list</a>
+          </div>
+          <p class="fine" id="hero-fine"></p>
+        </div>
+
+        <figure class="dossier" aria-labelledby="dossier-cap">
+          <span class="dossier-tab">Example listing</span>
+          <div class="dossier-sheet" id="dossier">
+            <div class="dossier-head">
+              <span class="dossier-name"><span class="redact" data-r="9">Jordan A. Reyes</span></span>
+              <span class="dossier-meta"><span class="redact" data-r="8">Age 34 · born 1992</span></span>
+            </div>
+            <dl>
+              <div><dt>Lives at</dt><dd><span class="redact" data-r="1">2210 Birchwood Ln, Apt 4, Riverton, OH</span></dd></div>
+              <div><dt>Phone</dt><dd><span class="redact" data-r="2">(614) 555-0142 · wireless</span></dd></div>
+              <div><dt>Email</dt><dd><span class="redact" data-r="5">jordan.reyes@example.com</span></dd></div>
+              <div><dt>Lived at</dt><dd><span class="redact" data-r="4">Dayton, OH · Athens, OH · Toledo, OH</span></dd></div>
+              <div><dt>Relatives</dt><dd><span class="redact" data-r="3">Maria Reyes, Daniel Reyes, Ana Reyes-Moore</span></dd></div>
+              <div><dt>Associates</dt><dd><span class="redact" data-r="6">6 names, each linked to a listing</span></dd></div>
+              <div><dt>Other phones</dt><dd><span class="redact" data-r="7">(614) 555-0187 · landline</span></dd></div>
+            </dl>
+            <span class="stamp" id="stamp" aria-hidden="true">Public</span>
+          </div>
+          <figcaption id="dossier-cap">A made-up person, laid out the way the free sites show a real one. It gets blacked out as you work through the list.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="What these sites are">
+      <div class="wrap facts-grid" id="facts"></div>
+    </section>
+
+    <div class="wrap workspace">
+      <aside class="tracker" id="tracker" aria-labelledby="tracker-title">
+        <h2 id="tracker-title"><span>Your progress</span> <span id="tracker-pct" aria-hidden="true">0%</span></h2>
+        <div class="tracker-inner">
+          <div>
+            <div class="ring-row">
+              <div class="ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="50"/>
+                  <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+                </svg>
+                <div class="ring-label" aria-hidden="true"><span id="ring-count">0/0</span><small>done</small></div>
+              </div>
+              <p class="tracker-stat"><strong id="off-count">0</strong> <span id="off-label">sites you're off</span></p>
+            </div>
+            <p class="sr-only" id="progress-live" aria-live="polite" aria-atomic="true"></p>
+            <div class="tracker-block next-up">
+              <h3>Next up</h3>
+              <p id="next-up">Start at the top.</p>
+            </div>
+          </div>
+          <div>
+            <div class="tracker-block">
+              <h3>Re-checks</h3>
+              <ul class="due-list" id="due-list"><li>Nothing to re-check yet.</li></ul>
+            </div>
+            <div class="tracker-block">
+              <fieldset>
+                <legend><h3>Calendar reminders</h3></legend>
+                <label class="radio"><input type="radio" name="ics-mode" value="single" checked> One reminder every 90 days</label>
+                <label class="radio"><input type="radio" name="ics-mode" value="each"> One per site, on its own schedule</label>
+              </fieldset>
+              <button class="btn btn-solid btn-small" type="button" id="ics-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg>
+                Download .ics
+              </button>
+              <p class="tracker-foot" id="ics-note">Check off a site first. The file goes straight to your calendar app.</p>
+            </div>
+            <div class="tracker-block">
+              <p class="tracker-foot">Progress is saved in this browser only. <button class="linkish" type="button" id="reset-btn">Clear my progress</button></p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="work-main">
+        <section class="section" id="levers" aria-labelledby="levers-title">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <h2 id="levers-title">Big levers first</h2>
+            <p class="section-intro" id="levers-intro">Each of these takes a few minutes and reaches further than any one site. Google's tool matters most, because a search engine is where most people will find your listing in the first place.</p>
+          </div>
+          <div class="lever-grid" id="lever-list"></div>
+          <div class="law-panel" id="law-panel"></div>
+        </section>
+
+        <section class="section" id="list" aria-labelledby="list-title">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <h2 id="list-title">The removal list</h2>
+            <p class="section-intro">Ordered by reach. The first few opt-outs each cover a whole family of sites, so start at the top. Search for yourself on each one before you fill anything in. If you're not there, mark it "Not listed" and move on.</p>
+            <p class="checked-note">Opt-out steps last checked September 2026.</p>
+          </div>
+          <div class="list-tools">
+            <div class="field">
+              <label for="site-filter">Find a site</label>
+              <input type="search" id="site-filter" placeholder="Try TruthFinder or Spokeo" autocomplete="off" spellcheck="false">
+            </div>
+            <label class="toggle-done"><input type="checkbox" id="hide-done"> Hide finished sites</label>
+          </div>
+          <p class="sr-only" id="filter-live" aria-live="polite"></p>
+          <div class="site-list" id="site-list"></div>
+          <div class="gone">
+            <h3>Gone or offline, so skip them</h3>
+            <p>Older guides still list these. As of September 2026 there's nothing to opt out of.</p>
+            <ul id="gone-list"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="section" id="request" aria-labelledby="request-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 id="request-title">Email requests</h2>
+          <p class="section-intro">Some companies only take removal requests by email, and a site that keeps ignoring its own form deserves one too. Fill in your name, pick your state if you want, and copy a firm request that cites your state's privacy law when there is one.</p>
+        </div>
+        <div class="req-grid">
+          <form class="req-form" id="req-form" autocomplete="off" novalidate>
+            <p class="privacy-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span>Nothing you type here leaves this page, and none of it is saved. Close the tab and it's gone.</span>
+            </p>
+            <div class="field">
+              <label for="req-site">Who it's going to</label>
+              <select id="req-site"></select>
+            </div>
+            <div class="field" id="req-other-wrap" hidden>
+              <label for="req-other">Company name</label>
+              <input type="text" id="req-other" placeholder="For example, Radaris">
+            </div>
+            <div class="field">
+              <label for="req-name">Your full name</label>
+              <input type="text" id="req-name" autocomplete="off" spellcheck="false" required>
+            </div>
+            <div class="field">
+              <label for="req-aliases">Other names (optional)</label>
+              <input type="text" id="req-aliases" autocomplete="off" spellcheck="false" aria-describedby="req-aliases-hint">
+              <p class="hint" id="req-aliases-hint">Maiden names, nicknames, old spellings.</p>
+            </div>
+            <div class="field">
+              <label for="req-location">City and state on the listing (optional)</label>
+              <input type="text" id="req-location" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="req-urls">Listing links (optional)</label>
+              <textarea id="req-urls" rows="3" spellcheck="false" aria-describedby="req-urls-hint"></textarea>
+              <p class="hint" id="req-urls-hint">Paste one per line. They help the company find the right person.</p>
+            </div>
+            <div class="field">
+              <label for="req-state">State you live in (optional)</label>
+              <select id="req-state" aria-describedby="req-state-hint"></select>
+              <p class="hint" id="req-state-hint">The states listed have a privacy law you can cite. Nevada's covers selling your data rather than deleting it. If your state isn't there, pick "Somewhere else" and you still get a firm request.</p>
+            </div>
+          </form>
+
+          <div class="req-out">
+            <span class="label" id="req-subject-label">Subject</span>
+            <div class="req-subject" id="req-subject" aria-labelledby="req-subject-label"></div>
+            <label class="label" for="req-body">Your request</label>
+            <div class="req-paper"><textarea id="req-body" readonly rows="18" spellcheck="false"></textarea></div>
+            <div class="req-law" id="req-law"></div>
+            <div class="req-actions">
+              <button class="btn btn-solid btn-small" type="button" id="req-copy">Copy request</button>
+              <button class="btn btn-small" type="button" id="req-copy-subject">Copy subject</button>
+              <a class="btn btn-small" id="req-mailto" href="#" hidden>Open email to <span id="req-mailto-addr"></span></a>
+            </div>
+            <p class="copied" id="req-copied" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tips" aria-labelledby="tips-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 id="tips-title">Before you start</h2>
+          <p class="section-intro">A few things that make this faster and keep you from handing over more than you have to.</p>
+        </div>
+        <div class="tips" id="tips-body">
+          <article class="tip">
+            <h3>Use a separate email for this</h3>
+            <p>Almost every form sends a confirmation link, so you'll need an email address. It doesn't have to be your main one. <a href="https://duckduckgo.com/duckduckgo-help-pages/email-protection/what-is-duckduckgo-email-protection" rel="noopener noreferrer" target="_blank">DuckDuckGo Email Protection</a> gives you a free @duck.com address that forwards to your real inbox without revealing it.</p>
+            <p>A plus address like <span class="mono">you+optout@gmail.com</span> also lands in your normal inbox (<a href="https://support.google.com/a/users/answer/9308648" rel="noopener noreferrer" target="_blank">Gmail supports it</a>) and makes the confirmations easy to filter, but the site still sees your real address. Keep a regular address handy too: PeopleConnect's form turns some addresses away with "Task specific emails are not allowed." If a confirmation doesn't show up within a few minutes, check spam.</p>
+          </article>
+          <article class="tip">
+            <h3>What they'll ask for, and why</h3>
+            <p>Nearly all of them want an email for the confirmation link. Spokeo, Whitepages and PeopleFinders also want the web address of your listing, so they remove you and not someone with the same name. Whitepages calls a phone number to confirm. PeopleConnect asks for your date of birth and sends a code to a phone or email. That's Them and MyLife want your street address to match the record.</p>
+            <p>None of the opt-outs we could see require a Social Security number or a photo of your ID. A couple offer an optional SSN field. Leave it blank. And don't correct mistakes on your listing: a wrong birthday on there is doing you a favor.</p>
+          </article>
+          <article class="tip">
+            <h3>When a listing comes back</h3>
+            <p>It will, eventually. Most of the free sites say so in their own privacy notices: they keep pulling in new public records, so a move or a new phone number can create a fresh listing that your old opt-out doesn't cover. They suggest refreshing your opt-out now and then, and for once they're right.</p>
+            <p>Search for yourself every three months (the calendar file reminds you), opt out again, and if a site keeps putting you back, send it the email request above. In California, DROP makes registered brokers repeat the deletion every 45 days on their own.</p>
+          </article>
+          <article class="tip">
+            <h3>Search like a stranger would</h3>
+            <p>Open a private window and search your full name with your city, then your phone number, then your street address. That's exactly what someone looking for you would do. Anything on the first two pages of results is part of your real list, so work it alongside this one.</p>
+          </article>
+          <article class="tip tip-wide cant">
+            <h3>What this can't do</h3>
+            <div class="cant-cols">
+              <p><strong>Public records stay public.</strong> County property records, court filings and, in many states, voter rolls are open by law. An opt-out hides the profile a site built from them. The record itself is still there for anyone who goes looking.</p>
+              <p><strong>Your own posts aren't covered.</strong> Social media profiles, tagged photos, an old résumé on a job site: none of that is a people-search listing, so none of these opt-outs touch it. Lock those down separately.</p>
+              <p id="tip-cant-3"><strong>It isn't a force field.</strong> There are hundreds of data brokers. This list covers the big people-search sites and a few of the brokers behind them. If someone is trying to find you, talk to a victim advocate about your state's <a href="https://www.techsafety.org/address-confidentiality-programs" rel="noopener noreferrer" target="_blank">address confidentiality program</a>, which lets survivors use a substitute address.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section share" id="share" aria-labelledby="share-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2 id="share-title">Pass it on</h2>
+          <p class="section-intro">The card shows how many sites you're off and nothing else. No name, no city.</p>
+        </div>
+        <div class="share-grid">
+          <div class="share-card-wrap">
+            <canvas id="share-canvas" width="1200" height="630" role="img" aria-label="Share card"></canvas>
+          </div>
+          <div class="share-side">
+            <p class="share-text" id="share-text"></p>
+            <div class="req-actions">
+              <button class="btn btn-solid btn-small" type="button" id="share-copy-img">Copy image</button>
+              <button class="btn btn-small" type="button" id="share-download">Download PNG</button>
+              <button class="btn btn-small" type="button" id="share-copy-text">Copy text</button>
+              <button class="btn btn-small" type="button" id="share-native" hidden>Share</button>
+            </div>
+            <p class="copied" id="share-copied" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="pass-on">
+          <div>
+            <h3>Send this to someone who needs it</h3>
+            <p id="pass-text">The friend who just moved. Your parents. Anyone who's ever had an ex or a stranger show up where they shouldn't.</p>
+          </div>
+          <div class="pass-actions">
+            <button class="btn btn-solid btn-small" type="button" id="pass-copy">Copy the link</button>
+            <button class="btn btn-small" type="button" id="pass-native" hidden>Send it</button>
+          </div>
+          <p class="copied" id="pass-copied" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p>Made by <a id="author-link" href="https://github.com/prathammukewar">Pratham Mukewar</a>.</p>
+        <p class="fine">Opt-out steps last checked September 2026. This is a how-to guide, not legal advice. Every site and law above links to where the details came from.</p>
+      </div>
+      <div class="footer-links">
+        <a id="source-link" href="https://github.com/prathammukewar/unlisted">Source</a>
+        <a id="issue-link" href="https://github.com/prathammukewar/unlisted/issues/new">A step changed? Open an issue</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="wrap">The checklist, tracker and request generator need JavaScript. The opt-out links are also listed in the project's source on GitHub.</p></noscript>
+</body>
+</html>
