@@ -6,7 +6,7 @@ Live at **https://prathammukewar.github.io/unlisted/**
 
 It has:
 
-- the removal list: 24 sites and brokers, ordered by reach, with the opt-out link, the exact steps, what each one asks for and which sister sites a single opt-out covers
+- the removal list: 25 sites and brokers, ordered by reach, with the opt-out link, the exact steps, what each one asks for and which sister sites a single opt-out covers
 - the bigger levers first: Google's Results about you, California's DROP, credit freezes, OptOutPrescreen and the Do Not Call Registry, plus DMAchoice, which costs $8 and is the one thing here that isn't free
 - a tracker that remembers what you've done in your browser and tells you when to re-check, plus a calendar file with the reminders
 - an email request you can fill in and copy, citing your state's privacy law when there is one

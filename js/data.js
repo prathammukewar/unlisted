@@ -980,11 +980,41 @@ export const sites = [
     confidence: 'medium',
   },
   {
+    id: 'radaris',
+    name: 'Radaris',
+    kind: 'People search',
+    domain: 'radaris.com',
+    why: 'Looks people up by name, phone or address. A court handed its domain to Atlas Data Privacy Corp. in August 2026, but the search was running again when we checked in December.',
+    shows: ['Address', 'Phone', 'Property records'],
+    optOutUrl: 'https://radaris.com/control-privacy',
+    steps: [
+      'Search your name on radaris.com, open your profile and copy its web address.',
+      'On the opt-out page, click "Next" and paste that address. You can also look yourself up by name, city and state.',
+      'Enter your email address and submit. It may ask you to prove who you are.',
+    ],
+    needs: 'Listing URL or name and city, email',
+    time: "It doesn't say",
+    comesBackShort: "It doesn't say",
+    notes: [
+      'We read the opt-out page and its form in December 2026 but did not send a request through it.',
+      'Radaris says it leaves out people who live in New Jersey. The case over its domain may not be finished, so the site could go down again.',
+    ],
+    difficulty: 2,
+    recheckDays: 90,
+    source: [
+      'https://radaris.com/control-privacy',
+      'https://radaris.com/data_privacy_center',
+      'https://krebsonsecurity.com/2026/09/data-broker-radaris-loses-domains-in-privacy-fight/',
+    ],
+    checked: '2026-12',
+    confidence: 'medium',
+  },
+  {
     id: 'veripages',
     name: 'Veripages',
     kind: 'People search',
     domain: 'veripages.com',
-    why: 'Part of the Radaris group, according to KrebsOnSecurity, and still online after Radaris itself was taken down. Shows current and past addresses, every known phone number, relatives and associates.',
+    why: 'Part of the Radaris group, according to KrebsOnSecurity, but it has its own opt-out. Shows current and past addresses, every known phone number, relatives and associates.',
     shows: ['Address', 'Past addresses', 'Phone', 'Relatives', 'Associates'],
     optOutUrl: 'https://veripages.com/inner/control-privacy',
     email: 'removal@veripages.com',
@@ -1214,11 +1244,11 @@ export const brands = [
 
 export const gone = [
   {
-    id: 'gone-radaris',
-    name: 'Radaris and Rehold',
-    text: 'Taken over by court order in August 2026, after a New Jersey judge entered a default judgment in a privacy suit brought by Atlas Data Privacy Corp. Both domains now show a court notice. The defendants are appealing.',
-    source: ['https://krebsonsecurity.com/2026/09/data-broker-radaris-loses-domains-in-privacy-fight/', 'https://radaris.com/', 'https://rehold.com/'],
-    checked: '2026-09',
+    id: 'gone-rehold',
+    name: 'Rehold',
+    text: 'Taken over by court order in August 2026, after a New Jersey judge entered a default judgment in a privacy suit brought by Atlas Data Privacy Corp. The domain shows a court notice. Radaris was part of the same case and is back online, so it is on the list above.',
+    source: ['https://rehold.com/', 'https://krebsonsecurity.com/2026/09/data-broker-radaris-loses-domains-in-privacy-fight/'],
+    checked: '2026-12',
     confidence: 'high',
   },
   {
@@ -1226,7 +1256,7 @@ export const gone = [
     name: 'PeekYou',
     text: 'The domain is now controlled by Atlas Data Privacy Corp. after a 2025 lawsuit and settlement, and it no longer runs searches.',
     source: 'https://www.peekyou.com/',
-    checked: '2026-09',
+    checked: '2026-12',
     confidence: 'high',
   },
   {
