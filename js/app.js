@@ -1,5 +1,5 @@
 import { AUTHOR_URL, REPO_URL, SITE_URL, GOATCOUNTER } from './config.js';
-import { levers, sites, brands, gone, stats, paidPrice, laws, lawStates, requestTargets } from './data.js';
+import { levers, sites, brands, gone, stats, paidPrice, laws, lawStatesOn, requestTargets } from './data.js';
 import {
   toISO,
   formatDate,
@@ -162,9 +162,11 @@ function sourceLinks(list) {
     .join(', ');
 }
 
+const CHECKED_LABELS = { '2026-09': 'Sep 2026', '2026-12': 'Dec 2026' };
+
 function sourceLine(it) {
   const links = sourceLinks(sources(it.source));
-  return `<p class="src-line">Source: ${links} · checked ${esc(it.checked === '2026-09' ? 'Sep 2026' : it.checked)} · <span class="conf" title="How sure we are these steps are current">${esc(it.confidence)} confidence</span></p>`;
+  return `<p class="src-line">Source: ${links} · checked ${esc(CHECKED_LABELS[it.checked] || it.checked)} · <span class="conf" title="How sure we are these steps are current">${esc(it.confidence)} confidence</span></p>`;
 }
 
 /* ---------- render: facts ---------- */
@@ -185,7 +187,7 @@ function renderFacts() {
 }
 
 function renderLawPanel() {
-  const del = lawStates.filter((c) => c !== 'NV').map((c) => laws[c].state);
+  const del = lawStatesOn(today()).filter((c) => c !== 'NV').map((c) => laws[c].state);
   const list = del.slice(0, -1).join(', ') + ' and ' + del[del.length - 1];
   $('law-panel').innerHTML = `<h3>Your state may give you a legal right to this</h3>
     <p>${del.length} states have a privacy law with a right to delete: ${esc(list)}. In Iowa and Utah it only covers data you gave a company yourself. Nevada lets you tell data brokers to stop selling your information. The <a href="#request">email request</a> below cites the right law for your state.</p>
@@ -611,7 +613,7 @@ function initRequest() {
   const stateSel = $('req-state');
   stateSel.innerHTML =
     '<option value="">Leave it out</option>' +
-    lawStates.map((code) => `<option value="${esc(code)}">${esc(laws[code].state)}</option>`).join('') +
+    lawStatesOn(today()).map((code) => `<option value="${esc(code)}">${esc(laws[code].state)}</option>`).join('') +
     '<option value="none">Somewhere else</option>';
 
   const form = $('req-form');

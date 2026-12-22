@@ -412,7 +412,7 @@ for (const [gname, items] of Object.entries(groups)) {
     for (const it of items) {
       const srcs = allSources(it);
       ok(srcs.length > 0 && srcs.every((u) => typeof u === 'string' && u.startsWith('https://')), `${gname}/${it.id} source must be https`);
-      eq(it.checked, '2026-09', `${gname}/${it.id} checked`);
+      ok(['2026-09', '2026-12'].includes(it.checked), `${gname}/${it.id} checked`);
       ok(CONF.has(it.confidence), `${gname}/${it.id} confidence`);
       for (const u of srcs) ok(!PAID.test(u), `${gname}/${it.id} cites a paid removal service: ${u}`);
     }
@@ -460,6 +460,15 @@ test('data: laws are well formed', () => {
   }
   const sorted = [...data.lawStates].sort((a, b) => data.laws[a].state.localeCompare(data.laws[b].state));
   eq(data.lawStates.join(), sorted.join(), 'lawStates should be alphabetical by state name');
+});
+
+test('data: a law only shows up once it is in force', () => {
+  for (const code of ['LA', 'OK']) {
+    ok(!data.lawStatesOn('2026-12-31').includes(code), code);
+    ok(data.lawStatesOn('2027-01-01').includes(code), code);
+  }
+  eq(data.lawStatesOn('2027-01-01').length, data.lawStates.length);
+  eq(data.lawStatesOn('2026-12-31').length, data.lawStates.length - 2);
 });
 
 /* ---------------- repo hygiene ---------------- */

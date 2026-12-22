@@ -1,5 +1,5 @@
 // Every item carries: source (https URL or list of them), checked (month verified), confidence (high | medium | low).
-// Opt-out steps last checked September 2026. Corrections welcome: open an issue on the repo.
+// Opt-out steps last checked September 2026, a few in December. Corrections welcome: open an issue on the repo.
 
 const CHECKED = '2026-09';
 
@@ -225,7 +225,7 @@ export const levers = [
 /* State privacy laws the email request can cite                       */
 /* ------------------------------------------------------------------ */
 
-function stateLaw({ id, state, act, short, del, sale, due, days = 45, narrow = false, source, confidence = 'high', note = '' }) {
+function stateLaw({ id, state, act, short, del, sale, due, days = 45, narrow = false, source, confidence = 'high', note = '', startsOn = null, checked = CHECKED }) {
   const rights = narrow
     ? `It gives me the right to opt out of the sale of my personal data (${sale}) and to have you delete personal data I provided to you (${del}).`
     : `It gives me the right to have you delete personal data provided by or obtained about me (${del}) and to opt out of the sale of my personal data (${sale}).`;
@@ -241,8 +241,9 @@ function stateLaw({ id, state, act, short, del, sale, due, days = 45, narrow = f
       (narrow ? `${state}'s deletion right only covers data you gave the company yourself, so the request leans on your right to opt out of sale. ` : '') +
       (note ? note + ' ' : '') +
       'Sites often claim their data is "publicly available", which the law leaves out, so a refusal is possible. Send it anyway.',
+    startsOn,
     source,
-    checked: CHECKED,
+    checked,
     confidence,
   };
 }
@@ -330,6 +331,19 @@ export const laws = {
     due: 'KRS 367.3615(3)(a)',
     source: 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55838',
   }),
+  // Not in force until startsOn, so the page leaves it out until that day.
+  LA: stateLaw({
+    id: 'LA',
+    state: 'Louisiana',
+    act: 'Louisiana Data Privacy Act',
+    short: 'Louisiana Data Privacy Act',
+    del: 'La. R.S. 51:1780.3(A)(2)(c)',
+    sale: 'La. R.S. 51:1780.3(A)(2)(e)(ii)',
+    due: 'La. R.S. 51:1780.3(B)(2)',
+    startsOn: '2027-01-01',
+    source: 'https://www.legis.la.gov/legis/ViewDocument.aspx?d=1480202',
+    checked: '2026-12',
+  }),
   MD: stateLaw({
     id: 'MD',
     state: 'Maryland',
@@ -405,6 +419,18 @@ export const laws = {
     due: 'N.J.S.A. 56:8-166.7(a)',
     source: ['https://pub.njleg.state.nj.us/Bills/2022/PL23/266_.HTM', 'https://law.justia.com/codes/new-jersey/title-56/section-56-8-166-10/'],
   }),
+  OK: stateLaw({
+    id: 'OK',
+    state: 'Oklahoma',
+    act: 'Oklahoma Consumer Data Privacy Act',
+    short: 'Oklahoma privacy law',
+    del: 'Okla. Stat. tit. 75A, § 301(B)(3)',
+    sale: 'Okla. Stat. tit. 75A, § 301(B)(5)(b)',
+    due: 'Okla. Stat. tit. 75A, § 302(B)',
+    startsOn: '2027-01-01',
+    source: 'https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/SB/SB546%20ENR.PDF',
+    checked: '2026-12',
+  }),
   OR: stateLaw({
     id: 'OR',
     state: 'Oregon',
@@ -474,6 +500,9 @@ export const laws = {
 };
 
 export const lawStates = Object.keys(laws).sort((a, b) => laws[a].state.localeCompare(laws[b].state));
+
+/** The states whose law is in force on a given day (YYYY-MM-DD). */
+export const lawStatesOn = (day) => lawStates.filter((c) => !laws[c].startsOn || laws[c].startsOn <= day);
 
 /* ------------------------------------------------------------------ */
 /* The removal list, in order of reach                                 */
@@ -979,6 +1008,32 @@ export const sites = [
     confidence: 'medium',
   },
   {
+    id: 'nuwber',
+    name: 'Nuwber',
+    kind: 'People search',
+    domain: 'nuwber.com',
+    why: 'Lists people by name, phone, address and email. It was offline in September 2026 and is back.',
+    shows: ['Address', 'Phone', 'Email'],
+    optOutUrl: 'https://nuwber.com/removal/link',
+    steps: [
+      'Search your name and state on nuwber.com, open your listing and copy its web address.',
+      'Paste that address into the opt-out page and click "Opt Out".',
+      'Enter your email address, then follow the link in the email it sends you.',
+      'You can have more than one listing. Each one has its own address and has to be removed separately.',
+    ],
+    needs: 'Listing URL, email, a captcha',
+    time: 'Up to 48 hours',
+    comesBackShort: 'Yes, it says so',
+    notes: [
+      'The site blocked our connection in December 2026, so these steps come from its own opt-out page as saved that March. If you get a "blocked" page, try another network.',
+    ],
+    difficulty: 2,
+    recheckDays: 90,
+    source: 'https://web.archive.org/web/20260309172446/https://nuwber.com/removal/link',
+    checked: '2026-12',
+    confidence: 'medium',
+  },
+  {
     id: 'advancedbackgroundchecks',
     name: 'Advanced Background Checks',
     kind: 'Free people search',
@@ -1175,19 +1230,11 @@ export const gone = [
     confidence: 'high',
   },
   {
-    id: 'gone-nuwber',
-    name: 'Nuwber',
-    text: "Unreachable when we checked on September 29, 2026: the domain didn't resolve. It may come back. If it does, the opt-out was at nuwber.com/removal/link.",
-    source: 'https://web.archive.org/web/20260309172446/https://nuwber.com/removal/link',
-    checked: '2026-09',
-    confidence: 'low',
-  },
-  {
     id: 'gone-clustrmaps',
     name: 'ClustrMaps',
-    text: 'Offline since mid-2026. The domain shows a parking page. It could come back.',
+    text: 'Offline since mid-2026, and it still wouldn\'t load in December. It could come back.',
     source: 'https://web.archive.org/web/20260917020817/http://www.clustrmaps.com/',
-    checked: '2026-09',
+    checked: '2026-12',
     confidence: 'medium',
   },
   {
