@@ -4,6 +4,9 @@ import {
   toISO,
   formatDate,
   sanitizeState,
+  progressHash,
+  readProgressHash,
+  mergeProgress,
   isComplete,
   recheckInfo,
   countProgress,
@@ -49,6 +52,18 @@ function saveState() {
   } catch {
     /* private mode or storage blocked: progress lasts for this visit only */
   }
+}
+
+// Opening a progress link adds it to whatever is already here, then tidies the address bar.
+function openProgressLink() {
+  const linked = readProgressHash(location.hash);
+  for (const id of Object.keys(linked)) if (!byId.has(id)) delete linked[id];
+  if (location.hash.startsWith('#progress=')) history.replaceState(null, '', location.pathname);
+  const n = Object.keys(linked).length;
+  if (!n) return 0;
+  state = mergeProgress(state, linked);
+  saveState();
+  return n;
 }
 
 /* ---------- theme ---------- */
@@ -568,7 +583,7 @@ function applyFilter() {
 
 function downloadICS() {
   const mode = document.querySelector('input[name="ics-mode"]:checked')?.value || 'single';
-  const events = planReminders(allItems, state, { mode, today: today(), siteUrl: SITE_URL });
+  const events = planReminders(allItems, state, { mode, today: today(), siteUrl: SITE_URL + progressHash(state) });
   if (!events.length) {
     toast('Check off at least one site first.');
     return;
@@ -780,6 +795,22 @@ function init() {
   $('site-filter').addEventListener('input', applyFilter);
   $('hide-done').addEventListener('change', applyFilter);
   $('ics-btn').addEventListener('click', downloadICS);
+  $('progress-link').addEventListener('click', async () => {
+    const hash = progressHash(state);
+    if (!hash) {
+      toast('Check off a site first.');
+      return;
+    }
+    const ok = await copyText(SITE_URL + hash);
+    toast(ok ? 'Link copied. Open it in any browser to pick up here.' : 'Copy failed. Your browser blocked it.');
+  });
+  const pickUp = () => {
+    const n = openProgressLink();
+    if (!n) return;
+    update();
+    toast(`Picked up ${n} ${n === 1 ? 'site' : 'sites'} from your link.`);
+  };
+  window.addEventListener('hashchange', pickUp);
   $('reset-btn').addEventListener('click', () => {
     if (!Object.keys(state).length) {
       toast('Nothing to clear.');
@@ -801,6 +832,7 @@ function init() {
   initRequest();
   initShare();
   update();
+  pickUp();
   initAnalytics();
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => renderShare());

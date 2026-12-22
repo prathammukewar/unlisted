@@ -125,7 +125,7 @@ export const levers = [
     cost: 'Free at all three bureaus',
     time: '20 minutes for all three',
     why: "A freeze means nobody can open new credit in your name. It won't take you off a single people-search site, but those sites hand out exactly the details an identity thief needs, so do it once and forget about it. Placing and lifting a freeze costs nothing and doesn't touch your credit score.",
-    url: 'https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts',
+    url: 'https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts',
     urlLabel: "Read the FTC's guide",
     links: [
       { label: 'Equifax', url: 'https://www.equifax.com/personal/credit-report-services/credit-freeze/' },
@@ -143,7 +143,7 @@ export const levers = [
     doneVerb: 'Frozen',
     afterNote: 'It stays on until you lift it.',
     source: [
-      'https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts',
+      'https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts',
       'https://www.ftc.gov/news-events/news/press-releases/2018/09/starting-today-new-federal-law-allows-consumers-place-free-credit-freezes-yearlong-fraud-alerts',
       'https://www.equifax.com/personal/credit-report-services/credit-freeze/',
       'https://www.experian.com/freeze/center.html',

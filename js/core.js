@@ -64,6 +64,33 @@ export function sanitizeState(raw) {
   return out;
 }
 
+// A link that carries your progress to another browser: #progress=spokeo.d.20261221~radaris.c.20261222
+// It holds site ids, a status letter and dates. Nothing about the person.
+const STATUS_LETTER = { done: 'd', clear: 'c', skip: 's' };
+
+export function progressHash(state) {
+  const parts = Object.entries(sanitizeState(state)).map(([id, e]) => `${id}.${STATUS_LETTER[e.status]}.${e.date.replace(/-/g, '')}`);
+  return parts.length ? `#progress=${parts.join('~')}` : '';
+}
+
+export function readProgressHash(hash) {
+  const m = /^#progress=([\w.~-]+)$/.exec(String(hash || ''));
+  if (!m) return {};
+  const raw = {};
+  for (const part of m[1].split('~')) {
+    const p = /^([a-z0-9-]+)\.([dcs])\.(\d{4})(\d{2})(\d{2})$/.exec(part);
+    if (p) raw[p[1]] = { status: STATUSES.find((s) => STATUS_LETTER[s] === p[2]), date: `${p[3]}-${p[4]}-${p[5]}` };
+  }
+  return sanitizeState(raw);
+}
+
+// Two copies of the same list: the later date wins for each site.
+export function mergeProgress(mine, theirs) {
+  const out = { ...mine };
+  for (const [id, e] of Object.entries(theirs)) if (!out[id] || e.date > out[id].date) out[id] = e;
+  return out;
+}
+
 export function nextRecheck(entry, recheckDays) {
   if (!isComplete(entry) || !recheckDays) return null;
   return addDays(entry.date, recheckDays);

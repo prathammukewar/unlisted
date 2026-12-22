@@ -255,6 +255,25 @@ test('request: optional fields appear only when given', () => {
   ok(r2.body.includes('https://example.com/a') && r2.body.includes('https://example.com/b'));
   ok(!r2.body.includes('not-a-url'), 'non-links are dropped');
 });
+test('progress link: comes back as the same progress', () => {
+  const st = { spokeo: { status: 'done', date: '2026-12-21' }, mylife: { status: 'clear', date: '2026-12-01' }, 'ca-drop': { status: 'skip', date: '2026-11-30' } };
+  eq(JSON.stringify(core.readProgressHash(core.progressHash(st))), JSON.stringify(st));
+  const all = Object.fromEntries([...data.levers, ...data.sites].map((it) => [it.id, { status: 'done', date: '2026-12-21' }]));
+  eq(JSON.stringify(core.readProgressHash(core.progressHash(all))), JSON.stringify(all));
+  ok(core.progressHash(all).length < 1500, 'short enough to paste');
+  eq(core.progressHash({}), '');
+});
+test('progress link: junk is ignored', () => {
+  for (const h of ['', '#list', '#progress=', '#progress=<img>', '#progress=spokeo.x.20261221', '#progress=spokeo.d.20261399']) eq(Object.keys(core.readProgressHash(h)).length, 0, h);
+});
+test('progress link: the later date wins when merging', () => {
+  const a = { x: { status: 'done', date: '2026-12-01' }, y: { status: 'done', date: '2026-12-20' } };
+  const b = { x: { status: 'clear', date: '2026-12-10' }, y: { status: 'clear', date: '2026-12-02' }, z: { status: 'skip', date: '2026-12-05' } };
+  const m = core.mergeProgress(a, b);
+  eq(m.x.status, 'clear');
+  eq(m.y.status, 'done');
+  eq(m.z.status, 'skip');
+});
 test('request: links pasted without https:// are kept', () => {
   const r = core.buildRequest({ ...base, urls: 'www.spokeo.com/Jordan-Smith/p123, truepeoplesearch.com/find/person/x' }, data.laws);
   ok(r.body.includes('https://www.spokeo.com/Jordan-Smith/p123'));

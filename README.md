@@ -12,7 +12,7 @@ It has:
 - an email request you can fill in and copy, citing your state's privacy law when there is one
 - a share card with your count on it and nothing else
 
-Nothing you type leaves the page. Progress is stored in your browser's localStorage and nowhere else.
+Nothing you type leaves the page. Progress is stored in your browser's localStorage and nowhere else. Safari [deletes that after 7 days](https://webkit.org/tracking-prevention/) without a visit, so there's a progress link you can copy, and the calendar reminders carry the same link. It holds which sites you finished and when, after the `#`, which browsers don't send to the server.
 
 ## Sources and corrections
 
