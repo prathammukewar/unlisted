@@ -255,6 +255,12 @@ test('request: optional fields appear only when given', () => {
   ok(r2.body.includes('https://example.com/a') && r2.body.includes('https://example.com/b'));
   ok(!r2.body.includes('not-a-url'), 'non-links are dropped');
 });
+test('request: links pasted without https:// are kept', () => {
+  const r = core.buildRequest({ ...base, urls: 'www.spokeo.com/Jordan-Smith/p123, truepeoplesearch.com/find/person/x' }, data.laws);
+  ok(r.body.includes('https://www.spokeo.com/Jordan-Smith/p123'));
+  ok(r.body.includes('https://truepeoplesearch.com/find/person/x'));
+  for (const junk of ['jordan@example.com', 'Jordan', '614-555-0142', 'spokeo.com', 'javascript:alert(1)']) eq(core.asLink(junk), '', junk);
+});
 test('request: placeholder when name is blank, control characters stripped', () => {
   const r = core.buildRequest({ name: '  ', siteName: '' }, data.laws);
   ok(r.body.includes('[your full name]'));

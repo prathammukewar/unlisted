@@ -3,10 +3,10 @@
 const W = 1200;
 const H = 630;
 const C = {
-  paper: '#f1ede2',
-  rule: 'rgba(21,20,18,0.07)',
-  ink: '#151412',
-  ink2: '#4a463f',
+  paper: '#eef0f0',
+  rule: 'rgba(20,21,23,0.07)',
+  ink: '#141517',
+  ink2: '#42484c',
   bar: '#121110',
   red: '#b42318',
 };

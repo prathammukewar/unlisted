@@ -222,6 +222,7 @@ function renderLevers() {
         ${it.skipLabel ? `<button class="linkish" type="button" data-act="skip" data-id="${esc(it.id)}">${esc(it.skipLabel)}</button>` : ''}
       </div>
       <p class="status" id="status-${esc(it.id)}"></p>
+      <button class="linkish fold-btn" type="button" data-act="fold" data-id="${esc(it.id)}" aria-expanded="false" hidden>Show the steps</button>
     </article>`
     )
     .join('');
@@ -269,7 +270,7 @@ function renderSites() {
       }
       return head + `<article class="card site" id="item-${esc(it.id)}" data-id="${esc(it.id)}" aria-labelledby="title-${esc(it.id)}">
       <div class="card-top">
-        <span class="rank" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+        <span class="rank" aria-hidden="true">${i + 1}</span>
         <div class="card-title">
           <p class="card-kicker"><span>${esc(it.kind)}</span></p>
           <h3 id="title-${esc(it.id)}"><span class="sr-only">${i + 1}. </span>${esc(it.name)}</h3>
@@ -295,6 +296,7 @@ function renderSites() {
         <button class="linkish" type="button" data-act="clear" data-id="${esc(it.id)}">I'm not listed here</button>
       </div>
       <p class="status" id="status-${esc(it.id)}"></p>
+      <button class="linkish fold-btn" type="button" data-act="fold" data-id="${esc(it.id)}" aria-expanded="false" hidden>Show the steps</button>
     </article>`;
     })
     .join('');
@@ -311,7 +313,11 @@ function renderGone() {
 
 /* ---------- state changes ---------- */
 
+// Finished cards the reader opened again. Not saved.
+const opened = new Set();
+
 function setEntry(id, entry, announce) {
+  opened.delete(id);
   if (entry) state[id] = entry;
   else delete state[id];
   saveState();
@@ -325,6 +331,13 @@ function onListClick(e) {
   const it = byId.get(id);
   if (!it) return;
   const act = btn.dataset.act;
+  if (act === 'fold') {
+    if (opened.has(id)) opened.delete(id);
+    else opened.add(id);
+    update();
+    keepInView(id);
+    return;
+  }
   if (act === 'clear') setEntry(id, { status: 'clear', date: today() }, `Marked ${it.name} as not listed.`);
   else if (act === 'skip') setEntry(id, { status: 'skip', date: today() }, `Skipped ${it.name}.`);
   else if (act === 'undo') setEntry(id, null, `Reset ${it.name}.`);
@@ -332,6 +345,16 @@ function onListClick(e) {
     const cur = state[id];
     setEntry(id, { status: cur ? cur.status : 'done', date: today() }, `Re-checked ${it.name} today.`);
   }
+  // The button that was pressed is gone now, so hand the focus to the card's checkbox.
+  $(`item-${id}`).querySelector('input[data-act="toggle"]')?.focus({ preventScroll: true });
+  keepInView(id);
+}
+
+/** Folding a card can pull it above the top of the screen. Bring it back if so. */
+function keepInView(id) {
+  const card = $(`item-${id}`);
+  const bar = document.querySelector('.topbar').offsetHeight;
+  if (card.getBoundingClientRect().top < bar) card.scrollIntoView({ behavior: 'instant', block: 'start' });
 }
 
 function onListChange(e) {
@@ -381,6 +404,14 @@ function update(announce) {
     card.classList.toggle('is-complete', complete);
     card.classList.toggle('is-skipped', entry?.status === 'skip');
     card.classList.toggle('is-next', firstOpenItem === it);
+    // A finished card folds up, until its re-check is due and the steps matter again.
+    const canFold = !!entry && !recheckInfo(entry, it.recheckDays, t)?.due;
+    const folded = canFold && !opened.has(it.id);
+    card.classList.toggle('is-folded', folded);
+    const fold = card.querySelector('.fold-btn');
+    fold.hidden = !canFold;
+    fold.textContent = folded ? 'Show the steps' : 'Hide the steps';
+    fold.setAttribute('aria-expanded', String(!folded));
     const box = card.querySelector('input[data-act="toggle"]');
     if (box) box.checked = complete;
     const kicker = card.querySelector('.card-kicker');
@@ -580,6 +611,12 @@ function initRequest() {
     const ok = await copyText($('req-subject').textContent);
     flash($('req-copied'), ok ? 'Subject copied.' : 'Copy failed. Select the subject and copy it by hand.');
   });
+  // Long requests get cut off in a mailto link, so the link carries the subject and the clipboard carries the rest.
+  $('req-mailto').addEventListener('click', () => {
+    copyText($('req-body').value).then((ok) =>
+      flash($('req-copied'), ok ? 'Request copied. Paste it into the email that opens.' : 'Copy the request too, then paste it into the email.')
+    );
+  });
   renderRequest();
 }
 
@@ -623,7 +660,7 @@ function renderRequest() {
   const mail = $('req-mailto');
   if (target && target.email) {
     mail.hidden = false;
-    mail.href = `mailto:${target.email}`;
+    mail.href = `mailto:${target.email}?subject=${encodeURIComponent(out.subject)}`;
     $('req-mailto-addr').textContent = target.email;
   } else {
     mail.hidden = true;

@@ -151,13 +151,20 @@ function clean(s, max = 300) {
     .slice(0, max);
 }
 
+/** Listing links get pasted with or without https://. Anything that isn't a web address comes back empty. */
+export function asLink(text) {
+  if (/^https?:\/\//i.test(text)) return text;
+  return /^(?:[a-z0-9-]+\.)+[a-z]{2,}\/\S+$/i.test(text) ? `https://${text}` : '';
+}
+
 export function buildRequest(input, laws = {}) {
   const name = clean(input.name, 120);
   const otherNames = clean(input.otherNames, 200);
   const location = clean(input.location, 160);
   const urls = clean(input.urls, 1200)
-    .split(/\s+/)
-    .filter((u) => /^https?:\/\//i.test(u));
+    .split(/[\s,]+/)
+    .map(asLink)
+    .filter(Boolean);
   const siteName = clean(input.siteName, 80) || 'your site';
   const law = input.state && laws[input.state] ? laws[input.state] : null;
 
